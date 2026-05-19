@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "auto-post-ai-news"
+version = "0.1.0"
+description = "Agent tự động tìm kiếm tin tức AI và đăng lên Facebook Fanpage."
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+dependencies = [
+  "aiosqlite>=0.20,<1.0",
+  "httpx>=0.28,<1.0",
+  "pydantic>=2.10,<3.0",
+  "pydantic-settings>=2.6,<3.0",
+  "sqlalchemy>=2.0.36,<3.0",
+  "structlog>=24.4,<26.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.3,<9.0",
+  "pytest-asyncio>=0.24,<1.0",
+]
+
+[project.scripts]
+auto-post-ai-news = "auto_post_ai_news.runner:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/auto_post_ai_news"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "ASYNC"]
